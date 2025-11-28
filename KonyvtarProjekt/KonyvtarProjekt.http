@@ -1,0 +1,6 @@
+@KonyvtarProjekt_HostAddress = http://localhost:5139
+
+GET {{KonyvtarProjekt_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
