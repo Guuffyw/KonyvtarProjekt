@@ -7,9 +7,9 @@ namespace KonyvtarProjektFrontend.Services
     {
         Task<List<Books>> GetAllAsync();
 
-        Task AddPersonAsync(Books person);
+        Task AddBookAsync(Books book);
 
-        Task<Books> GetPersonByIdAsync(int id);
+        Task<Books> GetBookByIdAsync(int id);
 
         Task DeleteAsync(int id);
 

@@ -4,23 +4,27 @@
 @using KonyvtarShared
 
 <h3>BookList</h3>
+<a class="btn btn-primary" href="/books/add">Add book</a>
 
 @if (_books is not null)
 {
     <table class="table table-hover table-bordered">
         <thead>
             <tr>
+                <th>ID</th>
                 <th>Name</th>
                 <th>Email</th>
-                <th></th>
+                <th>Date</th>
             </tr>
         </thead>
         <tbody>
             @foreach (var book in _books)
             {
                 <tr>
+                    <td>@book.id</td>
                     <td>@book.Name</td>
                     <td>@book.Author</td>
+                    <td>@book.Date</td>
                 </tr>
             }
         </tbody>

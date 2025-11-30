@@ -21,7 +21,7 @@ namespace KonyvtarProjekt.Migrations
                 .HasAnnotation("Proxies:CheckEquality", false)
                 .HasAnnotation("Proxies:LazyLoading", true);
 
-            modelBuilder.Entity("KonyvtarProjekt.Classes.Books", b =>
+            modelBuilder.Entity("KonyvtarShared.Books", b =>
                 {
                     b.Property<int>("id")
                         .ValueGeneratedOnAdd()
@@ -31,7 +31,7 @@ namespace KonyvtarProjekt.Migrations
                         .IsRequired()
                         .HasColumnType("TEXT");
 
-                    b.Property<DateOnly>("Date")
+                    b.Property<DateTime>("Date")
                         .HasColumnType("TEXT");
 
                     b.Property<string>("Name")

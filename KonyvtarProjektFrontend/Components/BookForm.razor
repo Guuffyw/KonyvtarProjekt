@@ -1,0 +1,37 @@
+﻿@using KonyvtarShared
+
+<EditForm Model="Book" OnValidSubmit="OnValidSubmit">
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+
+    <div class="mb-3">
+        <label>Title</label>
+        <InputText class="form-control" @bind-Value="Book.Name" />
+        <ValidationMessage For="() => Book.Name" />
+    </div>
+
+    <div class="mb-3">
+        <label>Author</label>
+        <InputText class="form-control" @bind-Value="Book.Author" />
+        <ValidationMessage For="() => Book.Author" />
+    </div>
+
+    <div class="mb-3">
+        <label>Published Date</label>
+        <InputDate class="form-control" @bind-Value="Book.Date" />
+        <ValidationMessage For="() => Book.Date" />
+    </div>
+
+    <button class="form-control btn btn-primary" type="submit">@ButtonText</button>
+</EditForm>
+
+@code {
+    [Parameter]
+    public Books Book { get; set; }
+
+    [Parameter]
+    public Func<Task> OnValidSubmit { get; set; }
+
+    [Parameter]
+    public string ButtonText { get; set; }
+}

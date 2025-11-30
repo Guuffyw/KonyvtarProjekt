@@ -25,7 +25,7 @@ namespace KonyvtarProjekt.Services
             await _dbContext.Books.AddAsync(book);
             await _dbContext.SaveChangesAsync();
 
-            _logger.LogInformation("Person added: {@book}", book);
+            _logger.LogInformation("Book added: {@book}", book);
         }
 
         public async Task DeleteBook(int id)

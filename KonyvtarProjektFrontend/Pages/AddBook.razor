@@ -1,0 +1,21 @@
+﻿@page "/books/add"
+@inject IBookServices BookService
+@inject NavigationManager NavigationManager
+@using KonyvtarProjektFrontend.Services
+@using KonyvtarProjektFrontend.Components
+@using KonyvtarShared
+
+<h3>AddBook</h3>
+
+<BookForm Book="_book" OnValidSubmit="AddAsync" ButtonText="Add" />
+
+@code {
+
+    private Books _book = new();
+
+    private async Task AddAsync()
+    {
+        await BookService.AddBookAsync(_book);
+        NavigationManager.NavigateTo("/books");
+    }
+}
