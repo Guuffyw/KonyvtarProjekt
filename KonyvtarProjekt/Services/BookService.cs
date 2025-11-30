@@ -68,6 +68,7 @@ namespace KonyvtarProjekt.Services
             oldbook.Name = book.Name;
             oldbook.Author = book.Author;
             oldbook.Date = book.Date;
+            oldbook.Publisher = book.Publisher;
 
             await _dbContext.SaveChangesAsync();
             _logger.LogInformation("Book updated: {@book}", oldbook);

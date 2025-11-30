@@ -12,6 +12,9 @@ namespace KonyvtarShared
         public string Name { get; set; }
         [Required]
         public string Author { get; set; }
+        [Required]
+        public string Publisher { get; set; }
+
         [Range(typeof(DateTime), "0001-01-01", "3000-12-31", ErrorMessage = "Date must be between 0001 and 3000.")]
         public DateTime? Date { get; set; }
 

@@ -15,6 +15,11 @@
         <InputText class="form-control" @bind-Value="Book.Author" />
         <ValidationMessage For="() => Book.Author" />
     </div>
+    <div class="mb-3">
+        <label>Publisher</label>
+        <InputText class="form-control" @bind-Value="Book.Publisher" />
+        <ValidationMessage For="() => Book.Publisher" />
+    </div>
 
     <div class="mb-3">
         <label>Published Date</label>
