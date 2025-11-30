@@ -1,7 +1,18 @@
+using KonyvtarProjekt;
+using KonyvtarProjekt.Interfaces;
+using KonyvtarProjekt.Services;
+using Microsoft.EntityFrameworkCore;
+using System.Reflection;
+
 var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddDbContext<ProjektContext>(o =>
+{
+    o.UseSqlite(builder.Configuration.GetConnectionString("SQLite"));
+    o.UseLazyLoadingProxies();
+});
 
 // Add services to the container.
-
+builder.Services.AddScoped<IBookService, BookService>();
 builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
@@ -17,11 +28,12 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 
 }
-
+app.UseCors(o => o.AllowAnyHeader().AllowAnyMethod().AllowAnyOrigin());
 app.UseHttpsRedirection();
 
 app.UseAuthorization();
-
 app.MapControllers();
+
+
 
 app.Run();

@@ -1,0 +1,42 @@
+﻿@page "/books"
+@inject IBookServices BookService
+@using KonyvtarProjektFrontend.Services
+@using KonyvtarShared
+
+<h3>BookList</h3>
+
+@if (_books is not null)
+{
+    <table class="table table-hover table-bordered">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var book in _books)
+            {
+                <tr>
+                    <td>@book.Name</td>
+                    <td>@book.Author</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>Loading...</p>
+}
+
+@code {
+    private List<Books> _books;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _books = await BookService.GetAllAsync();
+    }
+
+}
