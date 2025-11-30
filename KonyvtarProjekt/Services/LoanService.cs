@@ -13,9 +13,29 @@ namespace KonyvtarProjekt.Services
             _logger = logger;
             _dbContext = dbContext;
         }
-        public Task BorrowBook(int bookId, int readerId)
+        public async Task BorrowBook(int bookId, int readerId)
         {
-            throw new NotImplementedException();
+            var book = await _dbContext.Books.FindAsync(bookId);
+            var reader = await _dbContext.Readers.FindAsync(readerId);
+
+            if (book == null || reader == null)
+            {
+                _logger.LogWarning("Book or Reader not found.");
+                return;
+            }
+
+            var loan = new Loan
+            {
+                BookId = bookId,
+                ReaderId = readerId,
+                BorrowedAt = DateTime.Now,
+                ReturnedAt = null
+            };
+
+            await _dbContext.Loans.AddAsync(loan);
+            await _dbContext.SaveChangesAsync();
+
+            _logger.LogInformation("Loan created for BookId={bookId}, ReaderId={readerId}", bookId, readerId);
         }
 
         public async Task<List<Loan>> GetAllLoans()
@@ -23,14 +43,28 @@ namespace KonyvtarProjekt.Services
             return await _dbContext.Loans.ToListAsync();
         }
 
-        public Task<List<Loan>> GetLoansByReader(int readerId)
+        public async Task<List<Loan>> GetLoansByReader(int readerId)
         {
-            throw new NotImplementedException();
+            return await _dbContext.Loans
+                .Where(l => l.ReaderId == readerId)
+                .Include(l => l.Book)
+                .ToListAsync();
         }
 
-        public Task ReturnBook(int loanId)
+        public async Task ReturnBook(int loanId)
         {
-            throw new NotImplementedException();
+            var loan = await _dbContext.Loans.FindAsync(loanId);
+
+            if (loan == null)
+            {
+                _logger.LogWarning("Loan not found.");
+                return;
+            }
+
+            loan.ReturnedAt = DateTime.Now;
+            await _dbContext.SaveChangesAsync();
+
+            _logger.LogInformation("Book returned for LoanId {loanId}", loanId);
         }
-    }
+     }
 }
