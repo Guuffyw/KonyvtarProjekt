@@ -7,13 +7,13 @@ namespace KonyvtarProjekt.Classes
     {
         [Key]
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
-        public int id { get; set; }
+        public virtual int id { get; set; }
         [Required]
-        public string Name { get; set; }
+        public virtual string Name { get; set; }
         [Required]
-        public string Address { get; set; }
+        public virtual string Address { get; set; }
         [Range(typeof(DateTime), "1900-01-01", "3000-12-31", ErrorMessage = "Date must be between 1900 and 3000.")]
-        public DateTime? Date { get; set; }
+        public virtual DateTime? Date { get; set; }
 
     }
 }

@@ -7,16 +7,16 @@ namespace KonyvtarShared
     {
         [Key]
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
-        public int id { get; set; }
+        public virtual int id { get; set; }
         [Required]
-        public string Name { get; set; }
+        public virtual string Name { get; set; }
         [Required]
-        public string Author { get; set; }
+        public virtual string Author { get; set; }
         [Required]
-        public string Publisher { get; set; }
+        public virtual string Publisher { get; set; }
 
         [Range(typeof(DateTime), "0001-01-01", "3000-12-31", ErrorMessage = "Date must be between 0001 and 3000.")]
-        public DateTime? Date { get; set; }
+        public virtual DateTime? Date { get; set; }
 
 
 

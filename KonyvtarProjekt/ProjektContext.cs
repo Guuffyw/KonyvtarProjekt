@@ -13,6 +13,6 @@ namespace KonyvtarProjekt
 
         public DbSet<Books> Books { get; set; }
         public DbSet<Readers> Readers { get; set; } 
-
+        public DbSet<Loan> Loans { get; set; }
     }
 }

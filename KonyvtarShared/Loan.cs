@@ -1,12 +1,26 @@
-﻿namespace KonyvtarProjekt.Classes
+﻿using KonyvtarShared;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace KonyvtarProjekt.Classes
 {
     public class Loan
     {
-        public string RN {  get; set; }
-        public string IN {  get; set; }
-        public DateOnly LoanOut { get; set; }
-        public DateOnly LoanIn { get; set; }
+        [Key]
+        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
+        public int Id { get; set; }
 
+        [Required]
+        public int BookId { get; set; }
+        public virtual Books Book { get; set; }
 
+        [Required]
+        public int ReaderId { get; set; }
+        public virtual Readers Reader { get; set; }
+
+        [Required]
+        public DateTime BorrowedAt { get; set; }
+        public DateTime? ReturnedAt { get; set; }
     }
+
 }
