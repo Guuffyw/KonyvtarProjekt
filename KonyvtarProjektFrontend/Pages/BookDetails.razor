@@ -1,0 +1,43 @@
+﻿@page "/books/{id:int}"
+@inject IBookServices BookService
+@inject NavigationManager NavigationManager
+@using KonyvtarProjektFrontend.Services
+@using KonyvtarProjektFrontend.Components
+@using KonyvtarShared
+
+<h3>BookDetails</h3>
+
+@if (_books is not null)
+{
+    <BookForm Book="_books" OnValidSubmit="UpdateAsync" ButtonText="Update" />
+    
+    <button class="btn btn-danger" @onclick="DeleteAsync">Delete</button>
+}
+else
+{
+    <p>Loading...</p>
+}
+@code {
+    private Books _books;
+
+    [Parameter]
+    public int id { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        _books = await BookService.GetBookByIdAsync(id);
+    }
+
+    private async Task DeleteAsync()
+    {
+        await BookService.DeleteAsync(id);
+        NavigationManager.NavigateTo("/books");
+    }
+
+    private async Task UpdateAsync()
+    {
+        await BookService.UpdateAsync(id, _books);
+        NavigationManager.NavigateTo("/books");
+    }
+
+}

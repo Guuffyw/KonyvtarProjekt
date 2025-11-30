@@ -11,7 +11,7 @@ namespace KonyvtarProjektFrontend.Services
         {
             _httpClient = httpClient;
         }
-        public async Task AddPersonAsync(Books book)
+        public async Task AddBookAsync(Books book)
         {
             await _httpClient.PostAsJsonAsync("/books", book);
         }
@@ -26,7 +26,7 @@ namespace KonyvtarProjektFrontend.Services
             return await _httpClient.GetFromJsonAsync<List<Books>>("/books");
         }
 
-        public async Task<Books> GetPersonByIdAsync(int id)
+        public async Task<Books> GetBookByIdAsync(int id)
         {
             return await _httpClient.GetFromJsonAsync<Books>($"/books/{id}");
         }
