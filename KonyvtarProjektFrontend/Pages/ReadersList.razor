@@ -1,0 +1,49 @@
+﻿@page "/readers"
+@inject IReaderServices ReaderService
+@using KonyvtarProjektFrontend.Services
+@using KonyvtarProjekt.Classes
+
+<h3>Readers List</h3>
+<a class="btn btn-primary" href="/readers/add">Add Reader</a>
+
+@if (_readers is not null)
+{
+    <table class="table table-hover table-bordered">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Address</th>
+                <th>Date</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var reader in _readers)
+            {
+                <tr>
+                    <td>@reader.id</td>
+                    <td>@reader.Name</td>
+                    <td>@reader.Address</td>
+                    <td>@reader.Date?.ToString("yyyy-MM-dd")</td>
+                    <td>
+                        <a href="/readers/@reader.id">Details</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>Loading...</p>
+}
+
+@code {
+    private List<Readers> _readers;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _readers = await ReaderService.GetAllAsync();
+    }
+}

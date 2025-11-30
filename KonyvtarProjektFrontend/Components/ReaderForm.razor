@@ -1,0 +1,39 @@
+﻿@using KonyvtarProjekt.Classes
+@using Microsoft.AspNetCore.Components.Forms
+@using KonyvtarShared
+
+<EditForm Model="Reader" OnValidSubmit="OnValidSubmit">
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+
+    <div class="mb-3">
+        <label>Name</label>
+        <InputText class="form-control" @bind-Value="Reader.Name" />
+        <ValidationMessage For="() => Reader.Name" />
+    </div>
+
+    <div class="mb-3">
+        <label>Address</label>
+        <InputText class="form-control" @bind-Value="Reader.Address" />
+        <ValidationMessage For="() => Reader.Address" />
+    </div>
+
+    <div class="mb-3">
+        <label>Date</label>
+        <InputDate class="form-control" @bind-Value="Reader.Date" />
+        <ValidationMessage For="() => Reader.Date" />
+    </div>
+
+    <button class="form-control btn btn-primary" type="submit">@ButtonText</button>
+</EditForm>
+
+@code {
+    [Parameter]
+    public Readers Reader { get; set; }
+
+    [Parameter]
+    public Func<Task> OnValidSubmit { get; set; }
+
+    [Parameter]
+    public string ButtonText { get; set; }
+}

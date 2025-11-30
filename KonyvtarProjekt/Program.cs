@@ -13,6 +13,7 @@ builder.Services.AddDbContext<ProjektContext>(o =>
 
 // Add services to the container.
 builder.Services.AddScoped<IBookService, BookService>();
+builder.Services.AddScoped<IReaderService, ReaderService>();
 builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();

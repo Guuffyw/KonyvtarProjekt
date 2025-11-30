@@ -1,0 +1,20 @@
+﻿@page "/readers/add"
+@inject IReaderServices ReaderService
+@inject NavigationManager NavigationManager
+@using KonyvtarProjektFrontend.Components
+@using KonyvtarProjektFrontend.Services
+@using KonyvtarProjekt.Classes
+
+<h3>Add Reader</h3>
+
+<ReaderForm Reader="_reader" OnValidSubmit="AddAsync" ButtonText="Add" />
+
+@code {
+    private Readers _reader = new();
+
+    private async Task AddAsync()
+    {
+        await ReaderService.AddReaderAsync(_reader);
+        NavigationManager.NavigateTo("/readers");
+    }
+}

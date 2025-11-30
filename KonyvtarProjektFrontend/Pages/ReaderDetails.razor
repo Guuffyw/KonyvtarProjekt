@@ -1,0 +1,43 @@
+﻿@page "/readers/{id:int}"
+@inject IReaderServices ReaderService
+@inject NavigationManager NavigationManager
+@using KonyvtarProjektFrontend.Services
+@using KonyvtarProjektFrontend.Components
+@using KonyvtarProjekt.Classes
+
+<h3>Reader Details</h3>
+
+@if (_reader is not null)
+{
+    <ReaderForm Reader="_reader" OnValidSubmit="UpdateAsync" ButtonText="Update" />
+
+    <button class="btn btn-danger" @onclick="DeleteAsync">Delete</button>
+}
+else
+{
+    <p>Loading...</p>
+}
+
+@code {
+    private Readers _reader;
+
+    [Parameter]
+    public int id { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        _reader = await ReaderService.GetReaderByIdAsync(id);
+    }
+
+    private async Task DeleteAsync()
+    {
+        await ReaderService.DeleteAsync(id);
+        NavigationManager.NavigateTo("/readers");
+    }
+
+    private async Task UpdateAsync()
+    {
+        await ReaderService.UpdateAsync(id, _reader);
+        NavigationManager.NavigateTo("/readers");
+    }
+}
