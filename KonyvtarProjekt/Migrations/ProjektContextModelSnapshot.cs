@@ -36,7 +36,7 @@ namespace KonyvtarProjekt.Migrations
                     b.Property<int>("ReaderId")
                         .HasColumnType("INTEGER");
 
-                    b.Property<DateTime?>("ReturnedAt")
+                    b.Property<DateTime>("ReturnedAt")
                         .HasColumnType("TEXT");
 
                     b.HasKey("Id");

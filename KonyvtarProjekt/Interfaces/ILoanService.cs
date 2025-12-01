@@ -6,7 +6,7 @@ namespace KonyvtarProjekt.Interfaces
     {
         Task<List<Loan>> GetAllLoans();
         Task<List<Loan>> GetLoansByReader(int readerId);
-        Task BorrowBook(int bookId, int readerId);
+        Task BorrowBook(int bookId, int readerId, DateTime daystoloan);
         Task ReturnBook(int loanId);
     }
 }

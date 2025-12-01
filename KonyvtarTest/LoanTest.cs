@@ -27,7 +27,7 @@ public class LoanServiceTests
         var book = await context.Books.FirstAsync();
         var reader = await context.Readers.FirstAsync();
 
-        await service.BorrowBook(book.id, reader.id);
+        await service.BorrowBook(book.id, reader.id, DateTime.Now.AddDays(14));
 
         var loan = await context.Loans.FirstOrDefaultAsync();
         Assert.NotNull(loan);

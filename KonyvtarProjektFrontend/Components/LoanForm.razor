@@ -17,21 +17,17 @@
     </div>
 
     <div class="mb-3">
-        <label>Borrowed At</label>
-        <InputDate class="form-control" @bind-Value="Loan.BorrowedAt" />
-        <ValidationMessage For="() => Loan.BorrowedAt" />
+        <label>Return Deadline</label>
+        <InputDate class="form-control" @bind-Value="Loan.ReturnedAt" />
+        <ValidationMessage For="() => Loan.ReturnedAt" />
     </div>
 
     <button class="form-control btn btn-primary" type="submit">@ButtonText</button>
 </EditForm>
 
 @code {
-    [Parameter]
-    public Loan Loan { get; set; }
+    [Parameter] public Loan Loan { get; set; } = new();
+    [Parameter] public Func<Task> OnValidSubmit { get; set; }
+    [Parameter] public string ButtonText { get; set; }
 
-    [Parameter]
-    public Func<Task> OnValidSubmit { get; set; }
-
-    [Parameter]
-    public string ButtonText { get; set; }
 }

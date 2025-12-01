@@ -65,7 +65,7 @@ namespace KonyvtarProjekt.Controllers
                 return BadRequest(new { message = "BookId and ReaderId must be > 0" });
             }
 
-            await _loanService.BorrowBook(loan.BookId, loan.ReaderId);
+            await _loanService.BorrowBook(loan.BookId, loan.ReaderId, loan.ReturnedAt);
             return Ok();
         }
 

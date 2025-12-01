@@ -13,7 +13,7 @@ namespace KonyvtarProjekt.Services
             _logger = logger;
             _dbContext = dbContext;
         }
-        public async Task BorrowBook(int bookId, int readerId)
+        public async Task BorrowBook(int bookId, int readerId, DateTime daystoloan)
         {
             var book = await _dbContext.Books.FindAsync(bookId);
             var reader = await _dbContext.Readers.FindAsync(readerId);
@@ -29,7 +29,7 @@ namespace KonyvtarProjekt.Services
                 BookId = bookId,
                 ReaderId = readerId,
                 BorrowedAt = DateTime.Now,
-                ReturnedAt = null
+                ReturnedAt = daystoloan
             };
 
             await _dbContext.Loans.AddAsync(loan);
