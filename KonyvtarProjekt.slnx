@@ -2,4 +2,5 @@
   <Project Path="KonyvtarProjekt/KonyvtarProjekt.csproj" />
   <Project Path="KonyvtarProjektFrontend/KonyvtarProjektFrontend.csproj" Id="6ea4338b-f34f-46bf-afbd-f58c7ba79ab4" />
   <Project Path="KonyvtarShared/KonyvtarShared.csproj" Id="e7bbcbe8-ddbb-4def-a822-fac5c0a8b6e1" />
+  <Project Path="KonyvtarTest/KonyvtarTest.csproj" Id="b4fc662e-ba30-4000-add8-60fed9639285" />
 </Solution>
