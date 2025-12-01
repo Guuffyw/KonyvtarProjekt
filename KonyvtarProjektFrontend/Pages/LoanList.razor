@@ -4,7 +4,7 @@
 @using KonyvtarProjekt.Classes
 
 <h3>LoanList</h3>
-<a class="btn btn-primary" href="/loans/add">Add loan</a>
+<a class="btn btn-primary" href="/loans/add">Make a loan</a>
 
 @if (_loans is not null)
 {
@@ -29,7 +29,7 @@
                     <td>@loan.BorrowedAt</td>
                     <td>@loan.ReturnedAt</td>
                     <td>
-                        <a href="/loans/@loan.Id">Details</a>
+                        <button class="btn btn-danger btn-sm" @onclick="() => DeleteLoanAsync(loan.Id)">Delete</button>
                     </td>
                 </tr>
             }
@@ -46,6 +46,11 @@ else
 
     protected override async Task OnInitializedAsync()
     {
+        _loans = await LoanService.GetAllAsync();
+    }
+    private async Task DeleteLoanAsync(int id)
+    {
+        await LoanService.DeleteAsync(id);
         _loans = await LoanService.GetAllAsync();
     }
 }

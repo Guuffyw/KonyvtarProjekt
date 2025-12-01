@@ -9,5 +9,7 @@ namespace KonyvtarProjektFrontend.Services
         Task<Loan> GetLoanByIdAsync(int id);
         Task<List<Loan>> GetLoansByReaderAsync(int readerId);
         Task ReturnAsync(int loanId);
+        Task DeleteAsync(int loanId);
+
     }
 }

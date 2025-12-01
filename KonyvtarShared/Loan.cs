@@ -20,7 +20,7 @@ namespace KonyvtarProjekt.Classes
         public virtual Readers? Reader { get; set; }
         public DateTime BorrowedAt { get; set; } = DateTime.Now;
         [Required]
-        public DateTime ReturnedAt { get; set; }
+        public DateTime ReturnedAt { get; set; } = DateTime.Today;
     }
 
 }

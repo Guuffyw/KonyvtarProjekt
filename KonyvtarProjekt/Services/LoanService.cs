@@ -66,5 +66,14 @@ namespace KonyvtarProjekt.Services
 
             _logger.LogInformation("Book returned for LoanId {loanId}", loanId);
         }
-     }
+        public async Task DeleteLoanAsync(int loanId)
+        {
+            var loan = await _dbContext.Loans.FindAsync(loanId);
+            if (loan == null) return;
+
+            _dbContext.Loans.Remove(loan);
+            await _dbContext.SaveChangesAsync();
+        }
+
+    }
 }

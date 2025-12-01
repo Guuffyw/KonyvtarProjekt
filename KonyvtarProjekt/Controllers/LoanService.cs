@@ -86,17 +86,11 @@ namespace KonyvtarProjekt.Controllers
         }
 
         [HttpDelete("{id}")]
-        public async Task<IActionResult> Delete(int id)
+        public async Task<IActionResult> DeleteLoan(int id)
         {
-            var allLoans = await _loanService.GetAllLoans();
-            var loan = allLoans.Find(l => l.Id == id);
-
-            if (loan is null)
-            {
-                return NotFound();
-            }
-
-            return Ok();
+            await _loanService.DeleteLoanAsync(id);
+            return NoContent();
         }
+
     }
 }

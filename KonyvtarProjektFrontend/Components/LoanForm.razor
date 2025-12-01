@@ -18,7 +18,7 @@
 
     <div class="mb-3">
         <label>Return Deadline</label>
-        <InputDate class="form-control" @bind-Value="Loan.ReturnedAt" />
+        <InputDate class="form-control" @bind-Value="Loan.ReturnedAt" Min="@DateTime.Today.AddDays(1).ToString("yyyy-MM-dd")" />
         <ValidationMessage For="() => Loan.ReturnedAt" />
     </div>
 

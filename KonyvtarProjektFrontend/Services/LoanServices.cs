@@ -1,5 +1,6 @@
 ﻿using KonyvtarProjekt.Classes;
 using System.Net.Http.Json;
+using static System.Net.WebRequestMethods;
 
 namespace KonyvtarProjektFrontend.Services
 {
@@ -19,10 +20,11 @@ namespace KonyvtarProjektFrontend.Services
             response.EnsureSuccessStatusCode();
         }
 
-        public async Task DeleteAsync(int id)
+        public async Task DeleteAsync(int loanId)
         {
-            await _httpClient.DeleteAsync($"/loans/{id}");
+            await _httpClient.DeleteAsync($"loans/{loanId}");
         }
+
 
         public async Task<List<Loan>> GetAllAsync()
         {
@@ -43,6 +45,7 @@ namespace KonyvtarProjektFrontend.Services
         {
             await _httpClient.PutAsync($"/loans/{loanId}", null);
         }
+
     }
 }
 
