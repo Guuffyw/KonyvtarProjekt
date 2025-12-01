@@ -3,12 +3,7 @@ using KonyvtarProjekt.Services;
 using KonyvtarShared;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging.Abstractions;
-using System;
-using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Threading.Tasks;
-using Xunit;
 
 public class BookServiceTests
 {

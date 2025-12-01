@@ -1,7 +1,6 @@
 ﻿using KonyvtarProjekt.Classes;
 using KonyvtarProjekt.Interfaces;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Logging;
 
 namespace KonyvtarProjekt.Services
 {

@@ -1,6 +1,4 @@
-﻿using KonyvtarProjekt.Classes;
-using System;
-using KonyvtarShared;
+﻿using KonyvtarShared;
 
 namespace KonyvtarProjekt.Interfaces
 {

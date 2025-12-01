@@ -1,8 +1,6 @@
 ﻿using KonyvtarProjekt.Classes;
 using KonyvtarProjekt.Interfaces;
 using Microsoft.AspNetCore.Mvc;
-using System.Collections.Generic;
-using System.Threading.Tasks;
 
 namespace KonyvtarProjekt.Controllers
 {

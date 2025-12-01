@@ -1,6 +1,5 @@
 ﻿using KonyvtarProjekt.Classes;
 using Microsoft.EntityFrameworkCore;
-using System;
 using KonyvtarShared;
 namespace KonyvtarProjekt
 {

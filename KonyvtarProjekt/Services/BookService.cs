@@ -1,7 +1,5 @@
-﻿using KonyvtarProjekt.Classes;
-using KonyvtarProjekt.Interfaces;
+﻿using KonyvtarProjekt.Interfaces;
 using Microsoft.EntityFrameworkCore;
-using System;
 using KonyvtarShared;
 
 namespace KonyvtarProjekt.Services

@@ -2,7 +2,6 @@ using KonyvtarProjekt;
 using KonyvtarProjekt.Interfaces;
 using KonyvtarProjekt.Services;
 using Microsoft.EntityFrameworkCore;
-using System.Reflection;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddDbContext<ProjektContext>(o =>
