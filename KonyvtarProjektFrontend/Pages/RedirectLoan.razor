@@ -1,0 +1,50 @@
+﻿@page "/loans/reader/{readerId:int}"
+@inject ILoanServices LoanService
+@using KonyvtarProjektFrontend.Services
+@using KonyvtarProjekt.Classes
+
+<h3>Loans for Reader @readerId</h3>
+
+@if (_loans is null)
+{
+    <p>Loading...</p>
+}
+else if (_loans.Count == 0)
+{
+    <p>No loans found for this reader.</p>
+}
+else
+{
+    <table class="table table-hover table-bordered">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Book</th>
+                <th>Borrowed At</th>
+                <th>Return Deadline</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var loan in _loans)
+            {
+                <tr>
+                    <td>@loan.Id</td>
+                    <td>@loan.Book?.Name</td>
+                    <td>@loan.BorrowedAt.ToString("yyyy-MM-dd")</td>
+                    <td>@loan.ReturnedAt.ToString("yyyy-MM-dd")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@code {
+    [Parameter] public int readerId { get; set; }
+
+    private List<Loan> _loans;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _loans = await LoanService.GetLoansByReaderAsync(readerId);
+    }
+}

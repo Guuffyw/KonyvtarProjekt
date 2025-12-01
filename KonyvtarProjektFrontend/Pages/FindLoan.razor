@@ -1,0 +1,22 @@
+﻿@page "/loans/find"
+@inject NavigationManager NavigationManager
+
+<h3>Find Loans by Reader</h3>
+
+<div class="mb-3 d-flex gap-2 align-items-center">
+    <label for="readerId">Reader ID:</label>
+    <InputNumber @bind-Value="ReaderId" id="readerId" class="form-control" style="width:120px;" />
+    <button class="btn btn-primary" @onclick="GoToReaderLoans">Find</button>
+</div>
+
+@code {
+    private int? ReaderId;
+
+    private void GoToReaderLoans()
+    {
+        if (ReaderId.HasValue)
+        {
+            NavigationManager.NavigateTo($"/loans/reader/{ReaderId.Value}");
+        }
+    }
+}

@@ -1,10 +1,15 @@
 ﻿@page "/loans"
+@inject NavigationManager NavigationManager
 @inject ILoanServices LoanService
 @using KonyvtarProjektFrontend.Services
 @using KonyvtarProjekt.Classes
 
 <h3>LoanList</h3>
-<a class="btn btn-primary" href="/loans/add">Make a loan</a>
+
+<div class="mb-3 d-flex align-items-center gap-2">
+    <a class="btn btn-primary" href="/loans/add">Make a loan</a>
+    <a class="btn btn-secondary" href="/loans/find">Loans by Reader</a>
+</div>
 
 @if (_loans is not null)
 {
@@ -12,11 +17,10 @@
         <thead>
             <tr>
                 <th>ID</th>
-                <th>Book Id</th>
-                <th>Reader Id</th>
+                <th>Book</th>
+                <th>Reader</th>
                 <th>Borrowed At</th>
-                <th>Returned At</th>
-                <th></th>
+                <th>Return Deadline</th>
             </tr>
         </thead>
         <tbody>
@@ -24,13 +28,10 @@
             {
                 <tr>
                     <td>@loan.Id</td>
-                    <td>@loan.BookId</td>
-                    <td>@loan.ReaderId</td>
-                    <td>@loan.BorrowedAt</td>
-                    <td>@loan.ReturnedAt</td>
-                    <td>
-                        <button class="btn btn-danger btn-sm" @onclick="() => DeleteLoanAsync(loan.Id)">Delete</button>
-                    </td>
+                    <td>@loan.Book?.Name</td>
+                    <td>@loan.Reader?.Name</td>
+                    <td>@loan.BorrowedAt.ToString("yyyy-MM-dd")</td>
+                    <td>@loan.ReturnedAt.ToString("yyyy-MM-dd")</td>
                 </tr>
             }
         </tbody>
@@ -46,11 +47,6 @@ else
 
     protected override async Task OnInitializedAsync()
     {
-        _loans = await LoanService.GetAllAsync();
-    }
-    private async Task DeleteLoanAsync(int id)
-    {
-        await LoanService.DeleteAsync(id);
         _loans = await LoanService.GetAllAsync();
     }
 }
