@@ -9,10 +9,13 @@ namespace KonyvtarShared
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
         public virtual int id { get; set; }
         [Required]
+        [RegularExpression(@"\S+", ErrorMessage = "Author cannot be only whitespace.")]
         public virtual string Name { get; set; }
         [Required]
+        [RegularExpression(@"\S+", ErrorMessage = "Author cannot be only whitespace.")]
         public virtual string Author { get; set; }
         [Required]
+        [RegularExpression(@"\S+", ErrorMessage = "Author cannot be only whitespace.")]
         public virtual string Publisher { get; set; }
 
         [Range(typeof(DateTime), "0001-01-01", "3000-12-31", ErrorMessage = "Date must be between 0001 and 3000.")]

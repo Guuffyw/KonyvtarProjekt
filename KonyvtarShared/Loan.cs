@@ -12,14 +12,13 @@ namespace KonyvtarProjekt.Classes
 
         [Required]
         public int BookId { get; set; }
-        public virtual Books Book { get; set; }
+        public virtual Books? Book { get; set; }
 
         [Required]
+        
         public int ReaderId { get; set; }
-        public virtual Readers Reader { get; set; }
-
-        [Required]
-        public DateTime BorrowedAt { get; set; }
+        public virtual Readers? Reader { get; set; }
+        public DateTime BorrowedAt { get; set; } = DateTime.Now;
         public DateTime? ReturnedAt { get; set; }
     }
 

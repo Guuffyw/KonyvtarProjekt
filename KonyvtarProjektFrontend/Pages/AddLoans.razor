@@ -1,0 +1,21 @@
+﻿@page "/loans/add"
+@inject ILoanServices LoanService
+@inject NavigationManager NavigationManager
+@using KonyvtarProjektFrontend.Services
+@using KonyvtarProjektFrontend.Components
+@using KonyvtarProjekt.Classes
+
+<h3>AddLoan</h3>
+
+<LoanForm Loan="_loan" OnValidSubmit="AddAsync" ButtonText="Add" />
+
+@code {
+
+    private Loan _loan = new();
+
+    private async Task AddAsync()
+    {
+        await LoanService.AddLoanAsync(_loan.BookId, _loan.ReaderId);
+        NavigationManager.NavigateTo("/loans");
+    }
+}

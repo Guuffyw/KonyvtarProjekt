@@ -1,0 +1,51 @@
+﻿@page "/loans"
+@inject ILoanServices LoanService
+@using KonyvtarProjektFrontend.Services
+@using KonyvtarProjekt.Classes
+
+<h3>LoanList</h3>
+<a class="btn btn-primary" href="/loans/add">Add loan</a>
+
+@if (_loans is not null)
+{
+    <table class="table table-hover table-bordered">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Book Id</th>
+                <th>Reader Id</th>
+                <th>Borrowed At</th>
+                <th>Returned At</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var loan in _loans)
+            {
+                <tr>
+                    <td>@loan.Id</td>
+                    <td>@loan.BookId</td>
+                    <td>@loan.ReaderId</td>
+                    <td>@loan.BorrowedAt</td>
+                    <td>@loan.ReturnedAt</td>
+                    <td>
+                        <a href="/loans/@loan.Id">Details</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>Loading...</p>
+}
+
+@code {
+    private List<Loan> _loans;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _loans = await LoanService.GetAllAsync();
+    }
+}

@@ -54,14 +54,23 @@ namespace KonyvtarProjekt.Controllers
         [HttpPost]
         public async Task<IActionResult> Post([FromBody] Loan loan)
         {
-            if (loan is null || loan.BookId <= 0 || loan.ReaderId <= 0)
+            if (!ModelState.IsValid)
             {
-                return BadRequest();
+                var errors = string.Join("; ", ModelState.Values
+                    .SelectMany(v => v.Errors)
+                    .Select(e => e.ErrorMessage));
+                return BadRequest(new { message = "Model validation failed", errors });
+            }
+
+            if (loan == null || loan.BookId <= 0 || loan.ReaderId <= 0)
+            {
+                return BadRequest(new { message = "BookId and ReaderId must be > 0" });
             }
 
             await _loanService.BorrowBook(loan.BookId, loan.ReaderId);
             return Ok();
         }
+
 
         [HttpPut("{id}")]
         public async Task<IActionResult> Put(int id)
